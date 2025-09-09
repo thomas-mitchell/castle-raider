@@ -28,4 +28,9 @@ x += hsp;
 y += vsp;
 
 // apply animations ////////////////////////////////////////////////////////////
-image_xscale = facing;
+if (hsp != 0) {
+	image_xscale = facing;
+	sprite_index = s_player_walk;
+} else {
+	sprite_index = s_player_idle;	
+}
