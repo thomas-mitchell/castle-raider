@@ -9,3 +9,9 @@ drag = .12;
 
 // facing direction
 facing = 1;
+
+// movement
+left = 0;
+right = 0;
+up = 0;
+down = 0;
