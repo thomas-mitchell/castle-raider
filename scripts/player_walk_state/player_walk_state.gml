@@ -9,6 +9,10 @@ function player_walk_state(){
 	if (hsp == 0) {
 		state = states.IDLE;	
 	}
+	if (attack) {
+		state = states.ATTACK;
+		image_index = 0;
+	}
 
 	// apply movement //
 	collision();
