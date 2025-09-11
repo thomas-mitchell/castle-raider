@@ -2,7 +2,7 @@
   "$GMSprite":"",
   "%Name":"s_player_idle",
   "bboxMode":2,
-  "bbox_bottom":39,
+  "bbox_bottom":38,
   "bbox_left":26,
   "bbox_right":37,
   "bbox_top":12,

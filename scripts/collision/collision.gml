@@ -1,6 +1,4 @@
 function collision() {
-	// horizontal collision
-	
 	// apply carried over decimals
 	hsp += hsp_decimal;
 	vsp += vsp_decimal;
@@ -11,7 +9,7 @@ function collision() {
 	vsp_decimal = vsp - (floor(abs(vsp)) * sign(vsp));
 	vsp -= vsp_decimal;
 	
-	// determine which side to test
+	// determine which horizontal side to test
 	var side;
 	if (hsp > 0) side = bbox_right else side = bbox_left;
 	
@@ -19,16 +17,32 @@ function collision() {
 	var t1 = tilemap_get_at_pixel(global.map, side + hsp, bbox_top);
 	var t2 = tilemap_get_at_pixel(global.map, side + hsp, bbox_bottom);
 	
-	// test for collision
+	// test for horizontal collision
 	if (t1 != VOID || t2 != VOID) {
 		if (hsp > 0) {
 			x = x - (x mod global.tile_size) + global.tile_size - 1 - (side - x);	
 		} else {
 			x = x - (x mod global.tile_size) - (side - x);	
 		}
-	}
-	
-	
+		hsp = 0;
+	}	
 	x += hsp;
+	
+	// determine vertical which side to test
+	if (vsp > 0) side = bbox_bottom else side = bbox_top;
+	
+	// check left and right of side
+	t1 = tilemap_get_at_pixel(global.map, bbox_left, side + vsp);
+	t2 = tilemap_get_at_pixel(global.map, bbox_right, side + vsp);
+	
+	// test for vertical collision
+	if (t1 != VOID || t2 != VOID) {
+		if (vsp > 0) {
+			y = y - (y mod global.tile_size) + global.tile_size - 1 - (side - y);	
+		} else {
+			y = y - (y mod global.tile_size) - (side - y);	
+		}
+		vsp = 0;
+	}
 	y += vsp;
 }
