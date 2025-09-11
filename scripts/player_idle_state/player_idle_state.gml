@@ -9,9 +9,15 @@ function player_idle_state(){
 	if (hsp != 0) {
 		state = states.WALK;	
 	}
+	
 	if (attack) {
 		state = states.ATTACK;
 		image_index = 0;
+	}
+	
+	if (jump) {
+		state = states.JUMP;
+		vsp = jump_spd;
 	}
 
 	// apply movement //
