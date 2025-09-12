@@ -7,6 +7,8 @@ hsp_decimal = 0;
 vsp_decimal = 0;
 jump_spd = -5;
 jump_dampner = 2.5;
+jumps_initial = 2;
+jumps = jumps_initial;
 
 // friction
 drag = .12;

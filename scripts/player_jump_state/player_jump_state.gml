@@ -19,6 +19,11 @@ function player_jump_state(){
 		image_index = 0;
 	}
 	
+	// enable double jumps
+	if (jump) {
+		jumped();
+	}
+	
 	// enable smaller jumps
 	if (vsp < 0 && !jump_held) {
 		vsp = max(vsp, jump_spd/jump_dampner);
