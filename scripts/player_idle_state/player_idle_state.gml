@@ -23,6 +23,11 @@ function player_idle_state(){
 		state = states.BLOCK;
 		hsp = 0;
 	}
+	
+	if (down) {
+		state = states.CROUCH;
+		hsp = 0;
+	}
 
 	// apply movement //
 	collision();
